@@ -116,3 +116,27 @@ Checklist completion is user-entered and is not proof of compliance. Confirm cur
 - Automation records and run outputs are stored in `data/store.json`. Back up this file periodically. Do not put secrets in workflow prompts.
 - Retry behavior is limited to configured attempts with increasing wait periods. Review failed runs before retrying. A scheduled job is not guaranteed to run at an exact minute.
 - This remains a single-user local app. Do not expose it publicly without authentication, authorization, rate limiting, CSRF protection, and production hardening.
+
+## Phase 8 — Analytics & Catalog Intelligence
+
+The Analytics page is integrated into the local dashboard and stores sales, imports, and expenses in `data/store.json` alongside the existing workspace data.
+
+
+### Analytics features
+- KDP-style CSV import with common column name matching (title, ASIN/ISBN, month/date, units, returns, royalties, marketplace, format, page reads).
+- Duplicate import row detection based on available identifying sales fields.
+- Manual sales/royalty entries.
+- Manual book expenses with category, date, currency, and optional book association.
+- Book-level sales, royalties, USD expenses, and estimated net (USD royalties less USD costs).
+- Monthly royalty/unit rollup.
+- Sales CSV export and text monthly report download.
+- Import history with imported/skipped/unmatched counts.
+
+**Important:** This is not a live KDP connection. Imported and manual records are user-provided. NGN expenses are kept separate from USD calculations and are not converted without an exchange rate. Check the column matching and report results against your specific KDP export before relying on totals.
+
+
+### Run locally
+1. Install Node.js 18 or newer.
+2. In this folder run `npm install`.
+3. Copy `.env.example` to `.env` if you plan to use the AI features, then add your API key locally (never commit `.env`).
+4. Run `npm start` and open the local URL printed in the terminal.
